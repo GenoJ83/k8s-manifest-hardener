@@ -1,0 +1,15 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: legacy-worker
+spec:
+  template:
+    spec:
+      hostNetwork: true
+      containers:
+        - name: worker
+          image: python:latest
+          securityContext:
+            privileged: true
+            capabilities:
+              add: [SYS_ADMIN]
